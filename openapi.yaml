@@ -1,0 +1,421 @@
+openapi: 3.0.0
+info:
+  title: Generated API
+  version: 1.0.0
+  description: Auto-generated API from YAML specs
+
+servers:
+  - url: http://localhost:3000
+
+paths:
+  /auth/login:
+    post:
+      summary: Login
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                username:
+                  type: string
+                password:
+                  type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  token:
+                    type: string
+  /branches:
+    post:
+      summary: Create Branches
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Branches'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Branches'
+  /branches/{id}:
+    delete:
+      summary: Delete Branches
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Branches'
+  /branches:
+    get:
+      summary: Fetch Branches
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Branches'
+  /branches/{id}:
+    put:
+      summary: Update Branches
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Branches'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Branches'
+  /dashboard:
+    get:
+      summary: Get Dashboard
+      responses:
+        '200':
+          description: Dashboard data
+  /inventory/logs:
+    post:
+      summary: Create Inventory_logs
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Inventory_logs'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Inventory_logs'
+  /items:
+    post:
+      summary: Create Items
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Items'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Items'
+  /items/{id}:
+    delete:
+      summary: Delete Items
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Items'
+  /items:
+    get:
+      summary: Fetch Items
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Items'
+  /items/{id}:
+    put:
+      summary: Update Items
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Items'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Items'
+  /orders:
+    post:
+      summary: Create Orders
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Orders'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Orders'
+  /orders:
+    get:
+      summary: Fetch Orders
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Orders'
+  /orders/{id}:
+    put:
+      summary: Update Orders
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Orders'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Orders'
+  /payments:
+    post:
+      summary: Create Payments
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Payments'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Payments'
+  /users:
+    post:
+      summary: Create Users
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Users'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Users'
+  /users:
+    get:
+      summary: Fetch Users
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Users'
+  /users:
+    :
+      summary: Login Users
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Users'
+  /users/{id}:
+    put:
+      summary: Update Users
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Users'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Users'
+
+components:
+  schemas:
+    Branches:
+      type: object
+      properties:
+        created_at:
+          type: string
+        id:
+          type: integer
+        location:
+          type: string
+        name:
+          type: string
+        updated_at:
+          type: string
+      required:
+        - id
+    Inventory_logs:
+      type: object
+      properties:
+        branch_id:
+          type: integer
+        created_at:
+          type: string
+        delta:
+          type: integer
+        id:
+          type: integer
+        item_id:
+          type: integer
+        reason:
+          type: string
+      required:
+        - id
+    Items:
+      type: object
+      properties:
+        barcode:
+          type: string
+        branch_id:
+          type: integer
+        category:
+          type: string
+        created_at:
+          type: string
+        id:
+          type: integer
+        name:
+          type: string
+        price:
+          type: number
+        stock:
+          type: integer
+        updated_at:
+          type: string
+      required:
+        - id
+    Orders:
+      type: object
+      properties:
+        branch_id:
+          type: integer
+        created_at:
+          type: string
+        customer_name:
+          type: string
+        id:
+          type: integer
+        status:
+          type: string
+        table_number:
+          type: string
+        total:
+          type: number
+        updated_at:
+          type: string
+      required:
+        - id
+    Payments:
+      type: object
+      properties:
+        amount:
+          type: number
+        id:
+          type: integer
+        method:
+          type: string
+        order_id:
+          type: integer
+        paid_at:
+          type: string
+      required:
+        - id
+    Users:
+      type: object
+      properties:
+        active:
+          type: boolean
+        branch_id:
+          type: integer
+        created_at:
+          type: string
+        email:
+          type: string
+        id:
+          type: integer
+        password_hash:
+          type: string
+        roles:
+          type: array
+          items:
+            type: string
+        updated_at:
+          type: string
+        username:
+          type: string
+      required:
+        - id
